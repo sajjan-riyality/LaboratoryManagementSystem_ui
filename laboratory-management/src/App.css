@@ -1,0 +1,478 @@
+/* ---------------- GENERAL ---------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f5f9;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ---------------- TOP BAR ---------------- */
+
+.topbar {
+  position: fixed; /* stays on top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background-color: #1f2937; /* dark gray */
+  color: #fff;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 20px;
+  font-size: 0.85rem;
+  z-index: 1100; /* above navbar */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.topbar span {
+  margin-right: 1rem;
+  font-weight: 500;
+}
+
+.topbar .logout-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.topbar .logout-btn:hover {
+  background: rgba(255,255,255,0.35);
+  transform: scale(1.05);
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background: #1f2937;
+  color: #fff;
+  padding: 0.5rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 1100;
+}
+
+.topbar span {
+  margin-right: 1rem;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+  position: fixed;
+   top: 7vh; 
+  width: calc(100% - 220px);   /* leave space for sidebar */
+  margin-left: 220px;                   /* shift content right */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+  background: linear-gradient(90deg, #363fb7, #1cc1cd);
+  color: #fff;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-weight: 500;
+}
+
+
+/* Navbar elements */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.navbar-brand h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.navbar-links a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+
+/* Navbar elements */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.navbar-brand h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.navbar-links a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logout-btn {
+  padding: 8px 18px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.35);
+  transform: scale(1.05);
+}
+
+/* ---------------- LAYOUT ---------------- */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;/* space for topbar */
+}
+
+.layout-body {
+  display: flex;
+  flex: 1;
+  margin-top: 3.5rem; /* height of topbar + navbar */
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #4f46e5, #30965c);
+  color: #fff;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  height: calc(100vh - 2.5rem); /* full height minus topbar+navbar */
+  top: 2.6rem; /* below topbar + navbar */
+  left: 0;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+  z-index: 900;
+}
+
+.sidebar-brand h2 {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar-nav li {
+  margin-bottom: 1rem;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+
+.sidebar-logout {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* ---------------- MAIN CONTENT ---------------- */
+.main-content {
+  margin-left: 220px; /* width of sidebar */
+  flex: 1;
+  background: #f4f5f9;
+  min-height: calc(100vh - 3.5rem); /* viewport height minus topbar+navbar */
+  overflow-y: auto; /* allow scrolling only in main content */
+}
+
+/* ---------------- FOOTER ---------------- */
+.footer {
+  position: sticky;
+   top: 100vh;  
+  bottom: 0;
+  left: 0;
+  width: 100%;
+
+
+  background: linear-gradient(90deg, #8660d8, #2cace2);
+  color: #070707;
+  text-align: center;
+  padding: 15px 0;
+  font-weight: 500;
+
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 -4px 10px rgba(196, 81, 81, 0.1);
+  z-index: 1000;
+}
+
+
+/* ---------------- CONTAINER ---------------- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+/* ---------------- HEADINGS ---------------- */
+h1 {
+  text-align: center;
+  color: #4f46e5;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+p {
+  text-align: center;
+  color: #6b7280;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+/* ---------------- FORMS ---------------- */
+/* .patient-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+} */
+
+/* .patient-form input,
+.patient-form select {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  min-width: 180px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+} */
+
+/* .patient-form input:focus,
+.patient-form select:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 6px rgba(79,70,229,0.4);
+} */
+/* 
+.patient-form button {
+  padding: 12px 24px;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+} */
+
+/* .patient-form button:hover {
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  transform: translateY(-2px);
+} */
+
+/* ---------------- TABLES ---------------- */
+/* .patient-table {
+  width: 100%;
+  /* border-collapse: collapse; */
+  border-radius: 12px;
+  /* overflow: hidden; */
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+} */
+
+/* .patient-table th,
+.patient-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 0.95rem;
+} */
+
+/* .patient-table th {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+} */
+
+/* .patient-table tr:nth-child(even) {
+  background: #f3f4f6;
+} */
+
+.edit-btn {
+  background: #facc15;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  margin-right: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.edit-btn:hover {
+  background: #eab308;
+  color: #fff;
+}
+
+.delete-btn {
+  background: #dc2626;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* Empty table message */
+.patient-table + p {
+  text-align: center;
+  margin-top: 20px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 992px) {
+  .main-content {
+    margin-left: 220px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: relative;
+    border-radius: 0;
+    height: auto;
+    top: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  /* .patient-form input,
+  .patient-form select {
+    width: 90%;
+  }
+
+  .patient-form button {
+    width: 60%;
+    margin-top: 12px;
+  } */
+
+  .navbar-links {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem 1rem;
+  }
+}
+
+
+
+
+.main-content {
+  margin-left: 220px; /* width of sidebar */
+  overflow-y: auto; /* scroll only main content */
+  height: calc(100vh - 100px); /* full viewport minus topbar+navbar */
+}
